@@ -3,123 +3,214 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>COURTSIDE | Toko Sepatu & Perlengkapan Basket</title>
-  <meta name="description" content="Toko sepatu dan perlengkapan basket. Produk original, gratis ongkir se-Indonesia." />
+  <title>COURTSIDE | Basketball &amp; Sneaker Store</title>
+  <meta name="description" content="Toko sepatu dan perlengkapan basket modern. Koleksi pilihan original, gratis ongkir se-Indonesia, dan pemesanan cepat via WhatsApp." />
+  <meta property="og:title" content="COURTSIDE | Basketball &amp; Sneaker Store" />
+  <meta property="og:description" content="Koleksi sepatu dan perlengkapan basket pilihan. Gratis ongkir se-Indonesia." />
+  <meta property="og:image" content="images/hero-1.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
 </head>
 <body>
-  <!-- Announcement bar -->
+  <!-- Announcement Ticker -->
   <div class="announce" id="announce"></div>
 
   <!-- Header -->
   <header class="header">
-    <div class="header-left">
-      <button class="icon-btn" id="menuBtn" aria-label="Menu">
-        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-      <button class="icon-btn" id="searchBtn" aria-label="Cari">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      </button>
-    </div>
-    <a href="#" class="logo" id="logo"></a>
-    <div class="header-right">
-      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Keranjang">
-        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
-        <span class="badge" id="cartCount">0</span>
-      </button>
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn header-menu-btn" id="menuBtn" aria-label="Buka menu">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="#" class="logo" data-logo aria-label="Beranda"></a>
+      </div>
+
+      <nav class="desktop-nav" id="desktopNav" aria-label="Navigasi utama"></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Cari produk">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="wishBtn" aria-label="Wishlist">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge" id="wishCount" style="display:none">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="cartBtn" aria-label="Keranjang belanja">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge badge-accent" id="cartCount" style="display:none">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Side menu -->
-  <aside class="drawer drawer-left" id="sideMenu">
+  <!-- Mobile Side Navigation Drawer -->
+  <aside class="drawer drawer-left" id="sideMenu" aria-label="Menu navigasi">
     <div class="drawer-head">
       <span class="logo small" data-logo></span>
-      <button class="icon-btn" data-close aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
     <nav class="side-nav" id="sideNav"></nav>
   </aside>
 
-  <!-- Cart drawer -->
-  <aside class="drawer drawer-right" id="cartDrawer">
+  <!-- Wishlist Drawer -->
+  <aside class="drawer drawer-right" id="wishDrawer" aria-label="Wishlist">
     <div class="drawer-head">
-      <h3>Keranjang Belanja</h3>
-      <button class="icon-btn" data-close aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h3>Wishlist <span class="count-pill" id="wishDrawerCount">0</span></h3>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup wishlist">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
-    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-body" id="wishItems"></div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer drawer-right" id="cartDrawer" aria-label="Keranjang belanja">
+    <div class="drawer-head">
+      <h3>Keranjang <span class="count-pill" id="cartDrawerCount">0</span></h3>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup keranjang">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="promo-progress" id="cartPromo"></div>
+    <div class="drawer-body" id="cartItems"></div>
     <div class="cart-foot">
-      <div class="cart-total"><span>Subtotal</span><strong id="cartTotal">Rp 0</strong></div>
-      <p class="muted small-text">Ongkir gratis se-Indonesia. Pembayaran dikonfirmasi lewat WhatsApp.</p>
-      <button class="btn btn-dark btn-block" id="checkoutBtn">Checkout via WhatsApp</button>
+      <div id="cartSummaryRows"></div>
+      <p class="cart-note">Gratis ongkir ke seluruh Indonesia. Isi alamat pengiriman pada langkah berikutnya sebelum konfirmasi via WhatsApp.</p>
+      <button type="button" class="btn btn-primary btn-block" id="openCheckoutBtn">Lanjut ke Checkout</button>
     </div>
   </aside>
 
-  <!-- Search overlay -->
-  <div class="search-overlay" id="searchOverlay">
-    <div class="search-box">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="searchInput" placeholder="Cari sepatu, jersey, aksesoris..." autocomplete="off" />
-      <button class="icon-btn" data-close aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" aria-label="Pencarian produk">
+    <div class="search-bar-wrap">
+      <div class="container search-box">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Cari sepatu, bola, tas, SKU..." autocomplete="off" />
+        <button type="button" class="icon-btn" data-close aria-label="Tutup pencarian">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="search-results" id="searchResults"></div>
+    <div class="container search-results-wrap" id="searchResults"></div>
   </div>
 
   <div class="backdrop" id="backdrop"></div>
 
   <main>
-    <!-- Hero slider -->
-    <section class="hero">
+    <!-- Hero Banner -->
+    <section class="hero" id="hero">
       <div class="hero-track" id="heroTrack"></div>
-      <button class="hero-arrow prev" id="heroPrev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-      <button class="hero-arrow next" id="heroNext" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="hero-dots" id="heroDots"></div>
+      <div class="hero-controls">
+        <span class="hero-counter" id="heroCounter">01 <span>/ 03</span></span>
+        <button type="button" class="hero-arrow" id="heroPrev" aria-label="Slide sebelumnya">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="hero-arrow" id="heroNext" aria-label="Slide berikutnya">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
     </section>
 
     <!-- Categories -->
-    <section class="section container">
-      <div class="section-title">
-        <svg viewBox="0 0 24 24" class="fill"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6zM0 20c0-2.6 1.8-4.5 4.5-4.5 1 0 1.7.2 2.3.6A7.6 7.6 0 0 0 4.5 20zm24 0h-4.5a7.6 7.6 0 0 0-2.3-3.9c.6-.4 1.3-.6 2.3-.6 2.7 0 4.5 1.9 4.5 4.5z"/></svg>
-        <h2>Kategori Pilihan</h2>
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Jelajahi Koleksi</span>
+            <h2 class="section-title">Kategori Pilihan</h2>
+          </div>
+          <a href="#new" class="section-link" data-reset-filter>Lihat Semua</a>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
       </div>
-      <div class="cat-row" id="catRow"></div>
     </section>
 
-    <!-- Promo banners -->
-    <section class="container">
-      <div class="promo-grid" id="promoGrid"></div>
+    <!-- Editorial Lookbook -->
+    <section class="section" id="lookbook" style="padding-top: 0;">
+      <div class="container">
+        <div class="promo-grid" id="promoGrid"></div>
+      </div>
     </section>
 
-    <!-- Flash sale -->
-    <section class="section container" id="sale">
-      <div class="section-title">
-        <svg viewBox="0 0 24 24" class="fill"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-        <h2>End of Season Sale</h2>
+    <!-- Flash Sale -->
+    <section class="section section-surface" id="sale">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Penawaran Terbatas &middot; Beli 2 Ekstra 20%</span>
+            <h2 class="section-title">End of Season Sale</h2>
+          </div>
+          <div class="countdown" aria-label="Sisa waktu promo">
+            <div class="cd-unit"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Hari</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Jam</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdMins">00</span><span class="cd-label">Menit</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">Detik</span></div>
+          </div>
+        </div>
+        <div class="product-grid" id="saleGrid"></div>
+        <div class="section-foot">
+          <button type="button" class="btn btn-outline" id="loadMoreSale">Muat Produk Lainnya</button>
+        </div>
       </div>
-      <div class="countdown-wrap">
-        <span class="muted">BERAKHIR DALAM</span>
-        <div class="countdown" id="countdown">00 : 00 : 00 : 00</div>
-      </div>
-      <div class="sale-grid" id="saleGrid"></div>
-      <div class="center"><button class="btn btn-outline" id="loadMore">
-        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Muat produk lainnya</button></div>
     </section>
 
-    <!-- New arrival -->
-    <section class="section container" id="new">
-      <div class="section-title">
-        <svg viewBox="0 0 24 24" class="fill"><path d="M3 8l9-5 9 5-9 5zM3 10l8 4.5V22l-8-4.5zM21 10v7.5L13 22v-7.5z"/></svg>
-        <h2>New Arrival</h2>
+    <!-- Full Catalog / New Arrival -->
+    <section class="section" id="new">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Drop Terbaru &amp; Koleksi Lengkap</span>
+            <h2 class="section-title">Katalog Produk</h2>
+          </div>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="chip-row" id="catFilterBar"></div>
+          <div class="toolbar-controls">
+            <div class="select-wrap">
+              <select id="genderSelect" aria-label="Filter gender">
+                <option value="all">Semua Gender</option>
+                <option value="MEN">Pria</option>
+                <option value="WOMEN">Wanita</option>
+                <option value="KIDS">Anak</option>
+                <option value="UNISEX">Unisex</option>
+              </select>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="select-wrap">
+              <select id="sortSelect" aria-label="Urutkan produk">
+                <option value="newest">Urutkan: Terbaru</option>
+                <option value="price-asc">Harga: Rendah ke Tinggi</option>
+                <option value="price-desc">Harga: Tinggi ke Rendah</option>
+                <option value="discount">Diskon Terbesar</option>
+              </select>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="result-count" id="catalogCount"></div>
+        <div class="product-grid" id="catalogGrid"></div>
       </div>
-      <div class="filter-bar" id="filterBar"></div>
-      <div class="new-grid" id="newGrid"></div>
     </section>
 
-    <!-- Features -->
-    <section class="features container" id="features"></section>
+    <!-- Value Propositions -->
+    <section class="features-section">
+      <div class="container">
+        <div class="features-grid" id="featuresGrid"></div>
+      </div>
+    </section>
   </main>
 
+  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
@@ -133,41 +224,108 @@
       </div>
       <div>
         <h4>Bantuan</h4>
-        <ul>
-          <li><a href="#">Cara Pemesanan</a></li>
-          <li><a href="#">Panduan Ukuran</a></li>
-          <li><a href="#">Pengiriman</a></li>
-          <li><a href="#">Pengembalian</a></li>
-          <li><a href="#">FAQ</a></li>
-        </ul>
+        <ul id="footerHelp"></ul>
       </div>
       <div>
         <h4>Kontak</h4>
-        <ul id="footerContact"></ul>
+        <ul class="footer-contact" id="footerContact"></ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <span id="copyright"></span>
-      <span class="pay">BCA • Mandiri • BNI • QRIS • GoPay • OVO</span>
+      <div class="pay-list">
+        <span class="pay-pill">BCA</span>
+        <span class="pay-pill">MANDIRI</span>
+        <span class="pay-pill">BNI</span>
+        <span class="pay-pill">QRIS</span>
+        <span class="pay-pill">GOPAY</span>
+        <span class="pay-pill">OVO</span>
+      </div>
     </div>
   </footer>
 
-  <!-- Product modal -->
-  <div class="modal" id="productModal">
+  <!-- Product Detail Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Detail produk">
     <div class="modal-card">
-      <button class="icon-btn modal-close" data-close aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="modal-body" id="modalBody"></div>
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Tutup">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="productModalBody"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal-card modal-narrow">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Tutup">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-head">
+        <h2>Checkout Pesanan</h2>
+        <p>Lengkapi data pengiriman untuk meneruskan pesanan ke WhatsApp admin kami.</p>
+      </div>
+      <form class="checkout-body" id="checkoutForm" novalidate>
+        <div class="co-summary" id="coSummary"></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="buyerName">Nama Lengkap</label>
+            <input type="text" id="buyerName" name="buyerName" placeholder="Contoh: Faris Pratama" required />
+            <span class="field-error">Masukkan nama lengkap Anda.</span>
+          </div>
+          <div class="field">
+            <label for="buyerPhone">Nomor WhatsApp</label>
+            <input type="tel" id="buyerPhone" name="buyerPhone" placeholder="Contoh: 081234567890" required />
+            <span class="field-error">Masukkan nomor WhatsApp yang valid.</span>
+          </div>
+          <div class="field full">
+            <label for="buyerAddress">Alamat Pengiriman Lengkap</label>
+            <textarea id="buyerAddress" name="buyerAddress" placeholder="Jalan, RT/RW, Kecamatan, Kota, Kode Pos" required></textarea>
+            <span class="field-error">Masukkan alamat pengiriman lengkap.</span>
+          </div>
+          <div class="field">
+            <label for="buyerPayment">Metode Pembayaran</label>
+            <select id="buyerPayment" name="buyerPayment">
+              <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+              <option value="Transfer Bank Mandiri">Transfer Bank Mandiri</option>
+              <option value="Transfer Bank BNI">Transfer Bank BNI</option>
+              <option value="QRIS">QRIS</option>
+              <option value="GoPay / OVO">GoPay / OVO</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="buyerNote">Catatan (Opsional)</label>
+            <input type="text" id="buyerNote" name="buyerNote" placeholder="Contoh: kirim sore / bungkus kado" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-accent btn-block">Kirim Pesanan via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Help & Size Guide Modal -->
+  <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Pusat bantuan">
+    <div class="modal-card modal-narrow">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Tutup">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-head">
+        <h2 id="helpModalTitle">Bantuan</h2>
+        <p id="helpModalSubtitle"></p>
+      </div>
+      <div class="help-body" id="helpModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Floating WhatsApp -->
-  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.7-.4z"/></svg>
-  </a>
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Hubungi WhatsApp"></a>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>

@@ -1,134 +1,415 @@
 /* =========================================================
-   DATA TOKO — EDIT FILE INI UNTUK MENGGANTI ISI WEBSITE
+   COURTSIDE — Store Data & Content Configuration
    ---------------------------------------------------------
-   - STORE      : nama toko, nomor WhatsApp, kontak, dll.
-   - SLIDES     : banner besar di bagian atas
-   - CATEGORIES : kartu kategori
-   - PROMOS     : 3 banner promo
-   - PRODUCTS   : daftar produk
-   Gambar produk: isi properti `image` dengan path foto,
-   misal "images/sepatu-1.jpg". Jika kosong, ilustrasi
-   otomatis akan ditampilkan.
+   Edit file ini untuk mengganti informasi toko, nomor WA,
+   banner, daftar produk, harga, dan halaman bantuan.
    ========================================================= */
 
 const STORE = {
   name: "COURTSIDE",
-  tagline: "Official Basketball Store",
+  tagline: "Basketball & Sneaker Store",
   whatsapp: "6281234567890", // format internasional tanpa + (62...)
+  whatsappDisplay: "0812-3456-7890",
   email: "halo@courtside.id",
-  address: "Jl. Contoh No. 123, Jakarta",
-  hours: "Setiap hari, 10.00 – 21.00 WIB",
+  address: "Jl. Senopati No. 48, Jakarta Selatan",
+  hours: "Setiap hari, 10.00 - 21.00 WIB",
   description:
-    "Toko sepatu dan perlengkapan basket terlengkap. Produk 100% original, gratis ongkir se-Indonesia, dan bisa dicicil.",
+    "Destinasi sepatu dan perlengkapan basket pilihan. Koleksi kurasi dengan jaminan original, gratis ongkir seluruh Indonesia, dan layanan pemesanan langsung.",
   announcement: [
-    "GRATIS ONGKIR SE-INDONESIA",
-    "100% PRODUK ORIGINAL",
-    "BELI 2 DISKON EKSTRA 20%",
+    "Gratis ongkir ke seluruh Indonesia tanpa minimum",
+    "Promo akhir musim: beli 2 produk sale ekstra diskon 20%",
+    "Jaminan 100% produk original dan garansi tukar ukuran 7 hari",
   ],
-  saleEndsInHours: 100, // durasi hitung mundur flash sale
-  socials: { instagram: "#", tiktok: "#", youtube: "#", facebook: "#" },
+  saleEndsInHours: 96,
+  socials: {
+    instagram: "https://instagram.com",
+    tiktok: "https://tiktok.com",
+    youtube: "https://youtube.com",
+    facebook: "https://facebook.com",
+  },
 };
 
 const SLIDES = [
   {
-    eyebrow: "UKURAN PRIA & ANAK TERSEDIA",
-    title: "Velocity Pro 1\nHigh OG",
-    cta: "SHOP NOW",
-    bg: "linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#93c5fd 100%)",
-    shoe: { upper: "#1d4ed8", accent: "#111827", sole: "#f8fafc" },
-    image: "",
+    eyebrow: "Drop Terbaru 2027",
+    title: "Built For\nThe Hardwood",
+    subtitle: "Siluet low-top kulit premium dengan traksi lapangan indoor dan gaya streetwear yang bersih.",
+    cta: "Belanja Sale",
+    href: "#sale",
+    secondaryCta: "Lihat Katalog",
+    secondaryHref: "#new",
+    image: "images/hero-1.jpg",
   },
   {
-    eyebrow: "KOLEKSI TERBARU 2027",
-    title: "Run The\nCourt",
-    cta: "LIHAT KOLEKSI",
-    bg: "linear-gradient(135deg,#7c2d12 0%,#ea580c 55%,#fdba74 100%)",
-    shoe: { upper: "#f97316", accent: "#fff7ed", sole: "#1f2937" },
-    image: "",
+    eyebrow: "Equipment & Match Gear",
+    title: "Control\nEvery Possession",
+    subtitle: "Bola basket kulit komposit dengan grip dalam, tas harian, dan perlengkapan latihan pilihan.",
+    cta: "Koleksi Bola",
+    href: "#new",
+    filter: { category: "bola", gender: "all", sort: "newest" },
+    image: "images/hero-2.jpg",
   },
   {
-    eyebrow: "END OF SEASON SALE",
-    title: "Diskon\nHingga 50%",
-    cta: "BELANJA SEKARANG",
-    bg: "linear-gradient(135deg,#111827 0%,#374151 60%,#9ca3af 100%)",
-    shoe: { upper: "#f9fafb", accent: "#dc2626", sole: "#111827" },
-    image: "",
+    eyebrow: "End of Season Sale",
+    title: "Up To 50%\nOff Selected Gear",
+    subtitle: "Diskon akhir musim hingga setengah harga. Ambil 2 item sale dan dapatkan ekstra potongan 20%.",
+    cta: "Cek Semua Diskon",
+    href: "#sale",
+    image: "images/hero-3.jpg",
   },
 ];
 
 const CATEGORIES = [
-  { id: "sepatu", name: "Sepatu", icon: "👟", bg: "#111827" },
-  { id: "jersey", name: "Jersey", icon: "🎽", bg: "#1e3a8a" },
-  { id: "bola", name: "Bola", icon: "🏀", bg: "#c2410c" },
-  { id: "aksesoris", name: "Aksesoris", icon: "🧢", bg: "#065f46" },
-  { id: "kaoskaki", name: "Kaos Kaki", icon: "🧦", bg: "#6b21a8" },
-  { id: "tas", name: "Tas", icon: "🎒", bg: "#9f1239" },
+  { id: "sepatu", name: "Sepatu", image: "images/products/shoe-04.jpg" },
+  { id: "bola", name: "Bola", image: "images/products/ball-02.jpg" },
+  { id: "apparel", name: "Apparel", image: "images/products/jersey-01.jpg", imgPos: "center 12%" },
+  { id: "tas", name: "Tas", image: "images/products/bag-01.jpg" },
+  { id: "aksesoris", name: "Aksesoris", image: "images/products/bottle-01.jpg" },
 ];
 
 const PROMOS = [
   {
-    title: "Koleksi Holiday",
-    subtitle: "Edisi terbatas akhir tahun",
-    bg: "linear-gradient(160deg,#4c1d95,#1e1b4b)",
-    shoe: { upper: "#facc15", accent: "#4c1d95", sole: "#111827" },
-    image: "",
+    eyebrow: "Editorial",
+    title: "Retro High Series",
+    subtitle: "Siluet ikonik dengan material kulit premium.",
+    cta: "Lihat Sepatu",
+    href: "#new",
+    filter: { category: "sepatu", gender: "MEN", sort: "newest" },
+    image: "images/promo-1.jpg",
   },
   {
-    title: "Women's Collection",
-    subtitle: "Dirancang untuk performa",
-    bg: "linear-gradient(160deg,#fbcfe8,#be185d)",
-    shoe: { upper: "#fdf2f8", accent: "#be185d", sole: "#831843" },
-    image: "",
+    eyebrow: "Lookbook",
+    title: "Women's Court",
+    subtitle: "Dirancang untuk performa dan gaya di lapangan terbuka.",
+    cta: "Koleksi Wanita",
+    href: "#new",
+    filter: { category: "all", gender: "WOMEN", sort: "newest" },
+    image: "images/promo-2.jpg",
   },
   {
-    title: "Signature Series",
-    subtitle: "Pilihan para pemain pro",
-    bg: "linear-gradient(160deg,#0f172a,#000)",
-    shoe: { upper: "#e5e7eb", accent: "#111827", sole: "#ef4444" },
-    image: "",
+    eyebrow: "Seasonal Event",
+    title: "Best Value Picks",
+    subtitle: "Produk dengan potongan harga terbesar musim ini.",
+    cta: "Urutkan Diskon",
+    href: "#new",
+    filter: { category: "all", gender: "all", sort: "discount" },
+    image: "images/promo-3.jpg",
   },
 ];
 
-/* type: shoe | ball | jersey | bottle | socks | bag | cap
-   gender: MEN | WOMEN | KIDS | UNISEX
-   price = harga jual, oldPrice = harga coret (isi untuk produk sale) */
+/* type   : shoe | ball | apparel | bag | bottle
+   gender : MEN | WOMEN | KIDS | UNISEX
+   sale   : true jika masuk promo End of Season Sale (ekstra 20% jika beli >= 2) */
 const PRODUCTS = [
-  // ---------- SALE ----------
-  { id: 1, sku: "CS-1001", name: "Velocity 1 Retro Low OG 'Bred'", category: "sepatu", type: "shoe", gender: "MEN", price: 1244500, oldPrice: 2489000, sale: true, colors: { upper: "#dc2626", accent: "#111827", sole: "#f8fafc" } },
-  { id: 2, sku: "CS-1002", name: "Velocity 1 Retro Low OG Kids", category: "sepatu", type: "shoe", gender: "KIDS", price: 599500, oldPrice: 1199000, sale: true, colors: { upper: "#111827", accent: "#dc2626", sole: "#f8fafc" } },
-  { id: 3, sku: "CS-1003", name: "Velocity 1 Low OG Toddler", category: "sepatu", type: "shoe", gender: "KIDS", price: 494500, oldPrice: 989000, sale: true, colors: { upper: "#f8fafc", accent: "#dc2626", sole: "#111827" } },
-  { id: 4, sku: "CS-1004", name: "Apex Tatum 4 PF 'Pink Fuel'", category: "sepatu", type: "shoe", gender: "MEN", price: 969500, oldPrice: 1939000, sale: true, colors: { upper: "#ec4899", accent: "#a855f7", sole: "#fdf2f8" } },
-  { id: 5, sku: "CS-1005", name: "Velocity 1 Retro Low 'Gym Red'", category: "sepatu", type: "shoe", gender: "KIDS", price: 899500, oldPrice: 1799000, sale: true, colors: { upper: "#b91c1c", accent: "#f8fafc", sole: "#111827" } },
-  { id: 6, sku: "CS-1006", name: "Women's Velocity 5 Retro 'Sail'", category: "sepatu", type: "shoe", gender: "WOMEN", price: 1584500, oldPrice: 3169000, sale: true, colors: { upper: "#fef3c7", accent: "#7c2d12", sole: "#fef3c7" } },
-  { id: 7, sku: "CS-1007", name: "Velocity 11 Retro Low 'Blue'", category: "sepatu", type: "shoe", gender: "KIDS", price: 614500, oldPrice: 1229000, sale: true, colors: { upper: "#f8fafc", accent: "#3b82f6", sole: "#bfdbfe" } },
-  { id: 8, sku: "CS-1008", name: "Luka Glide 4 PF 'Mint'", category: "sepatu", type: "shoe", gender: "MEN", price: 1049500, oldPrice: 2099000, sale: true, colors: { upper: "#86efac", accent: "#14532d", sole: "#f0fdf4" } },
-  { id: 9, sku: "CS-1009", name: "Apex 40 PF 'Wolf Grey'", category: "sepatu", type: "shoe", gender: "MEN", price: 1584500, oldPrice: 3169000, sale: true, colors: { upper: "#d1d5db", accent: "#1e3a8a", sole: "#f8fafc" } },
-  { id: 10, sku: "CS-1010", name: "Jersey City Edition Home", category: "jersey", type: "jersey", gender: "MEN", price: 449500, oldPrice: 899000, sale: true, colors: { upper: "#1d4ed8", accent: "#facc15", sole: "#fff" } },
-  { id: 11, sku: "CS-1011", name: "Elite Crew Socks 3-Pack", category: "kaoskaki", type: "socks", gender: "UNISEX", price: 124500, oldPrice: 249000, sale: true, colors: { upper: "#f8fafc", accent: "#111827", sole: "#ef4444" } },
-  { id: 12, sku: "CS-1012", name: "Game Ball Official Size 7", category: "bola", type: "ball", gender: "UNISEX", price: 399500, oldPrice: 799000, sale: true, colors: { upper: "#ea580c", accent: "#1f2937", sole: "#fff" } },
-
-  // ---------- NEW ARRIVAL ----------
-  { id: 21, sku: "CS-2001", name: "G.T. Cut 4 EP 'Sunrise'", category: "sepatu", type: "shoe", gender: "MEN", price: 3049000, isNew: true, colors: { upper: "#f59e0b", accent: "#111827", sole: "#fde68a" } },
-  { id: 22, sku: "CS-2002", name: "Book 2 EP 'Chromaflair'", category: "sepatu", type: "shoe", gender: "MEN", price: 2199000, isNew: true, colors: { upper: "#111827", accent: "#3b82f6", sole: "#1f2937" } },
-  { id: 23, sku: "CS-2003", name: "Book 2 x Chevy EP", category: "sepatu", type: "shoe", gender: "MEN", price: 2379000, isNew: true, colors: { upper: "#c08457", accent: "#fef3c7", sole: "#f5f5f4" } },
-  { id: 24, sku: "CS-2004", name: "Triangle PF 'Grey'", category: "sepatu", type: "shoe", gender: "MEN", price: 2249000, isNew: true, colors: { upper: "#9ca3af", accent: "#22c55e", sole: "#e5e7eb" } },
-  { id: 25, sku: "CS-2005", name: "Air Court 1 Low Kids 'Mamba'", category: "sepatu", type: "shoe", gender: "KIDS", price: 1599000, isNew: true, colors: { upper: "#f8fafc", accent: "#7c3aed", sole: "#f59e0b" } },
-  { id: 26, sku: "CS-2006", name: "Big Mouth Bottle 32 oz", category: "aksesoris", type: "bottle", gender: "UNISEX", price: 199000, isNew: true, colors: { upper: "#0ea5e9", accent: "#0c4a6e", sole: "#082f49" } },
-  { id: 27, sku: "CS-2007", name: "Recharge Chug Bottle 24 oz", category: "aksesoris", type: "bottle", gender: "UNISEX", price: 949000, isNew: true, colors: { upper: "#111827", accent: "#f8fafc", sole: "#374151" } },
-  { id: 28, sku: "CS-2008", name: "Edwards 3 'Polarized'", category: "sepatu", type: "shoe", gender: "MEN", price: 2300000, isNew: true, colors: { upper: "#f8fafc", accent: "#111827", sole: "#e5e7eb" } },
-  { id: 29, sku: "CS-2009", name: "LeGacy 23 EP 'Chosen 1s'", category: "sepatu", type: "shoe", gender: "MEN", price: 2849000, isNew: true, colors: { upper: "#facc15", accent: "#1e3a8a", sole: "#fef08a" } },
-  { id: 30, sku: "CS-2010", name: "Elite Backpack 32L", category: "tas", type: "bag", gender: "UNISEX", price: 899000, isNew: true, colors: { upper: "#1f2937", accent: "#ef4444", sole: "#111827" } },
-  { id: 31, sku: "CS-2011", name: "Pro Shooting Jersey 'Black'", category: "jersey", type: "jersey", gender: "MEN", price: 649000, isNew: true, colors: { upper: "#111827", accent: "#f97316", sole: "#fff" } },
-  { id: 32, sku: "CS-2012", name: "Courtside Snapback Cap", category: "aksesoris", type: "cap", gender: "UNISEX", price: 349000, isNew: true, colors: { upper: "#7f1d1d", accent: "#f8fafc", sole: "#111827" } },
-  { id: 33, sku: "CS-2013", name: "Women's Sabrina 3 'Ice'", category: "sepatu", type: "shoe", gender: "WOMEN", price: 2099000, isNew: true, colors: { upper: "#e0f2fe", accent: "#0284c7", sole: "#f8fafc" } },
-  { id: 34, sku: "CS-2014", name: "Outdoor Ball 'Street'", category: "bola", type: "ball", gender: "UNISEX", price: 499000, isNew: true, colors: { upper: "#b45309", accent: "#111827", sole: "#fff" } },
-  { id: 35, sku: "CS-2015", name: "Giannis Immortality 4 'Volt'", category: "sepatu", type: "shoe", gender: "MEN", price: 1299000, isNew: true, colors: { upper: "#111827", accent: "#a3e635", sole: "#365314" } },
+  {
+    id: 1,
+    sku: "CS-1001",
+    name: "Air Retro 1 Mid 'Light Smoke Grey'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "MEN",
+    price: 1589000,
+    oldPrice: 2299000,
+    sale: true,
+    isNew: true,
+    image: "images/products/shoe-04.jpg",
+    description: "Upper kulit abu-abu bersih dengan detail swoosh hitam kontras dan kerah empuk untuk dukungan pergelangan kaki.",
+  },
+  {
+    id: 2,
+    sku: "CS-1002",
+    name: "Air Retro 1 High 'Fearless Pack'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "MEN",
+    price: 2149000,
+    oldPrice: 3199000,
+    sale: true,
+    isNew: true,
+    image: "images/products/shoe-08.jpg",
+    description: "Perpaduan warna merah klasik dan biru muda dalam konstruksi kulit mengkilap edisi kolektor lengkap dengan box original.",
+  },
+  {
+    id: 3,
+    sku: "CS-1003",
+    name: "Free RN Motion Knit 'Crimson'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "MEN",
+    price: 949000,
+    oldPrice: 1899000,
+    sale: true,
+    isNew: false,
+    image: "images/products/shoe-01.jpg",
+    description: "Upper rajut ringan bernapas dengan bantalan responsif untuk sesi latihan kecepatan, agility, maupun lari harian.",
+  },
+  {
+    id: 4,
+    sku: "CS-1004",
+    name: "Court Classic Low 'Triple White'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "WOMEN",
+    price: 799000,
+    oldPrice: 1399000,
+    sale: true,
+    isNew: false,
+    image: "images/products/shoe-03.jpg",
+    description: "Sepatu court serbaguna berbahan kulit sintetis halus dengan perforasi samping yang mudah dipadukan dengan outfit apa pun.",
+  },
+  {
+    id: 5,
+    sku: "CS-1005",
+    name: "Air Runner 90 'Cobalt Blue'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "UNISEX",
+    price: 1129000,
+    oldPrice: 1999000,
+    sale: true,
+    isNew: false,
+    image: "images/products/shoe-02.jpg",
+    description: "Unit bantalan udara terlihat pada tumit dipadukan warna biru kobalt mencolok untuk kenyamanan sepanjang hari.",
+  },
+  {
+    id: 6,
+    sku: "CS-1006",
+    name: "Dunk Low Retro 'Black White'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "MEN",
+    price: 1549000,
+    oldPrice: 1799000,
+    sale: false,
+    isNew: true,
+    image: "images/products/shoe-05.jpg",
+    description: "Siluet low-top monokrom hitam-putih paling ikonik dengan outsole karet solid dan kenyamanan harian yang awet.",
+  },
+  {
+    id: 7,
+    sku: "CS-1007",
+    name: "Air Retro 1 Low 'Varsity Red'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "MEN",
+    price: 1299000,
+    oldPrice: 2199000,
+    sale: true,
+    isNew: false,
+    image: "images/products/shoe-06.jpg",
+    description: "Detail kulit bertekstur merah-hitam dengan jahitan rapi dan traksi klasik yang terinspirasi lapangan basket era 80-an.",
+  },
+  {
+    id: 8,
+    sku: "CS-1008",
+    name: "Tempo Trainer Knit 'Ice Silver'",
+    category: "sepatu",
+    type: "shoe",
+    gender: "WOMEN",
+    price: 899000,
+    oldPrice: 1499000,
+    sale: true,
+    isNew: false,
+    image: "images/products/shoe-07.jpg",
+    description: "Sepatu latihan berprofil ringan dengan dukungan lengkung stabil untuk pemanasan, conditioning, dan mobilitas tinggi.",
+  },
+  {
+    id: 9,
+    sku: "CS-2001",
+    name: "Indoor Game Ball Pebble Size 7",
+    category: "bola",
+    type: "ball",
+    gender: "UNISEX",
+    price: 649000,
+    oldPrice: 799000,
+    sale: true,
+    isNew: true,
+    image: "images/products/ball-01.jpg",
+    description: "Bola pertandingan ukuran resmi 7 berbahan kulit komposit bertekstur dalam untuk kontrol dribble dan akurasi tembakan optimal.",
+  },
+  {
+    id: 10,
+    sku: "CS-2002",
+    name: "Classic Street Basketball Size 7",
+    category: "bola",
+    type: "ball",
+    gender: "UNISEX",
+    price: 429000,
+    oldPrice: 0,
+    sale: false,
+    isNew: true,
+    image: "images/products/ball-02.jpg",
+    description: "Daya tahan ekstra untuk lapangan aspal maupun semen outdoor dengan alur grip tegas dan pantulan konsisten.",
+  },
+  {
+    id: 11,
+    sku: "CS-3001",
+    name: "Junior Court Tracksuit Set 'Black'",
+    category: "apparel",
+    type: "apparel",
+    gender: "KIDS",
+    price: 699000,
+    oldPrice: 0,
+    sale: false,
+    isNew: true,
+    image: "images/products/jersey-01.jpg",
+    imgPos: "center 12%",
+    description: "Setelan jaket dan celana olahraga anak berbahan fleece ringan yang hangat namun tetap bebas bergerak.",
+  },
+  {
+    id: 12,
+    sku: "CS-4001",
+    name: "Minimalist Court Backpack 28L",
+    category: "tas",
+    type: "bag",
+    gender: "UNISEX",
+    price: 789000,
+    oldPrice: 0,
+    sale: false,
+    isNew: true,
+    image: "images/products/bag-01.jpg",
+    description: "Tas punggung harian dengan kompartemen laptop 16 inci, saku sepatu terpisah, dan bahan kanvas tahan percikan air.",
+  },
+  {
+    id: 13,
+    sku: "CS-5001",
+    name: "Insulated Steel Bottle 750ml 'Sage'",
+    category: "aksesoris",
+    type: "bottle",
+    gender: "UNISEX",
+    price: 279000,
+    oldPrice: 399000,
+    sale: true,
+    isNew: false,
+    image: "images/products/bottle-01.jpg",
+    description: "Botol minum stainless dinding ganda bebas BPA yang menjaga air tetap dingin hingga 24 jam selama sesi latihan.",
+  },
 ];
 
 const SIZES = {
-  shoe: ["39", "40", "41", "42", "43", "44", "45"],
-  jersey: ["S", "M", "L", "XL", "XXL"],
-  socks: ["M", "L"],
+  shoe: ["38", "39", "40", "41", "42", "43", "44", "45"],
+  apparel: ["4T", "6T", "8T", "10T", "12T"],
   ball: ["Size 7"],
+  bag: ["28L"],
+  bottle: ["750ml"],
   default: ["All Size"],
+};
+
+const FEATURES = [
+  {
+    icon: "shield",
+    title: "100% Original",
+    desc: "Seluruh koleksi terkurasi dengan garansi uang kembali penuh.",
+  },
+  {
+    icon: "truck",
+    title: "Gratis Ongkir",
+    desc: "Pengiriman berasuransi gratis ke seluruh kota di Indonesia.",
+  },
+  {
+    icon: "refresh",
+    title: "Tukar Ukuran 7 Hari",
+    desc: "Salah pilih ukuran? Ajukan penukaran mudah tanpa biaya tambahan.",
+  },
+  {
+    icon: "creditCard",
+    title: "Pembayaran Fleksibel",
+    desc: "Mendukung transfer bank, QRIS, GoPay, dan OVO.",
+  },
+];
+
+const HELP_PAGES = {
+  "cara-pesan": {
+    title: "Cara Pemesanan",
+    subtitle: "Proses belanja cepat dan langsung terhubung ke admin.",
+    html: `
+      <ol>
+        <li>Pilih produk yang diinginkan dari halaman Sale atau Katalog.</li>
+        <li>Klik produk untuk membuka detail, tentukan ukuran, lalu tekan <strong>Tambah ke Keranjang</strong>.</li>
+        <li>Buka ikon keranjang di kanan atas untuk mengecek item dan promo diskon otomatis.</li>
+        <li>Tekan <strong>Lanjut ke Checkout</strong> dan lengkapi nama, nomor WhatsApp, serta alamat pengiriman.</li>
+        <li>Pesan akan disusun otomatis ke WhatsApp admin untuk konfirmasi stok dan pembayaran.</li>
+      </ol>
+      <h4>Promo Bundling Sale</h4>
+      <p>Pembelian minimal 2 item berlabel Sale otomatis mendapatkan ekstra diskon 20% khusus untuk item Sale tersebut.</p>
+    `,
+  },
+  "panduan-ukuran": {
+    title: "Panduan Ukuran",
+    subtitle: "Ukur panjang telapak kaki dari tumit hingga ujung jari terpanjang.",
+    html: `
+      <p>Jika Anda berada di antara dua ukuran atau memiliki kaki cenderung lebar, kami sarankan naik 0.5 hingga 1 ukuran untuk kenyamanan saat bermain.</p>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr><th>EU</th><th>US Men</th><th>UK</th><th>CM</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>38</td><td>5.5</td><td>5</td><td>24.0</td></tr>
+            <tr><td>39</td><td>6.5</td><td>6</td><td>24.5</td></tr>
+            <tr><td>40</td><td>7</td><td>6</td><td>25.0</td></tr>
+            <tr><td>41</td><td>8</td><td>7</td><td>26.0</td></tr>
+            <tr><td>42</td><td>8.5</td><td>7.5</td><td>26.5</td></tr>
+            <tr><td>43</td><td>9.5</td><td>8.5</td><td>27.5</td></tr>
+            <tr><td>44</td><td>10</td><td>9</td><td>28.0</td></tr>
+            <tr><td>45</td><td>11</td><td>10</td><td>29.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  pengiriman: {
+    title: "Pengiriman",
+    subtitle: "Gratis ongkir ke seluruh wilayah Indonesia.",
+    html: `
+      <h4>Jadwal Proses</h4>
+      <p>Pesanan yang dikonfirmasi sebelum pukul 15.00 WIB akan diproses dan dikirim di hari yang sama (kecuali hari libur nasional).</p>
+      <h4>Estimasi Tiba</h4>
+      <ul>
+        <li>Jabodetabek: 1 - 2 hari kerja</li>
+        <li>Pulau Jawa &amp; Bali: 2 - 4 hari kerja</li>
+        <li>Luar Pulau Jawa: 3 - 6 hari kerja</li>
+      </ul>
+      <p>Setiap paket dilengkapi bubble wrap dan double box khusus sepatu agar kondisi kemasan tetap aman.</p>
+    `,
+  },
+  pengembalian: {
+    title: "Pengembalian & Tukar Ukuran",
+    subtitle: "Tenang berbelanja dengan garansi tukar ukuran 7 hari.",
+    html: `
+      <h4>Syarat Penukaran</h4>
+      <ul>
+        <li>Pengajuan dilakukan maksimal 7 hari sejak paket diterima.</li>
+        <li>Produk belum pernah dipakai di luar ruangan dan masih lengkap dengan tag serta box asli.</li>
+        <li>Sertakan video unboxing apabila terdapat kendala produk atau kesalahan pengiriman.</li>
+      </ul>
+      <p>Hubungi admin melalui WhatsApp dengan mencantumkan kode SKU dan foto produk untuk memulai proses penukaran.</p>
+    `,
+  },
+  faq: {
+    title: "Pertanyaan Umum",
+    subtitle: "Jawaban cepat untuk hal yang paling sering ditanyakan.",
+    html: `
+      <h4>Apakah semua produk dijamin original?</h4>
+      <p>Ya, seluruh produk melewati tahap pengecekan kualitas sebelum dikirim dan dilindungi garansi uang kembali penuh.</p>
+      <h4>Apakah promo Beli 2 Ekstra 20% berlaku otomatis?</h4>
+      <p>Ya, sistem keranjang akan langsung memotong 20% dari subtotal item Sale begitu terdapat minimal 2 item Sale di keranjang.</p>
+      <h4>Bisakah memesan ukuran yang tidak tercantum?</h4>
+      <p>Silakan hubungi admin via WhatsApp untuk mengecek ketersediaan pre-order atau restock terdekat.</p>
+    `,
+  },
+};
+
+/* ---------- Data Helpers ---------- */
+window.CS = window.CS || {};
+window.CS.findProduct = function (id) {
+  return PRODUCTS.find((p) => p.id === id) || null;
+};
+window.CS.discountPct = function (p) {
+  if (!p || !p.oldPrice || p.oldPrice <= p.price) return 0;
+  return Math.round((1 - p.price / p.oldPrice) * 100);
+};
+window.CS.catName = function (id) {
+  const found = CATEGORIES.find((c) => c.id === id);
+  return found ? found.name : id;
 };
